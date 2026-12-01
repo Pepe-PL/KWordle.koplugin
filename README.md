@@ -153,6 +153,52 @@ lua tests/test_game.lua
 node tools/convert_words.js path/to/KWordle/kwordle/js/words.js words
 ```
 
+### Adding a language
+
+New languages usually come from the original [KWordle](https://github.com/crizmo/KWordle) — its `kwordle/js/words.js` holds all word lists.
+Adding one to the plugin takes a few lines:
+
+1. **Get the latest `words.js`** — update your fork / clone of [crizmo/KWordle](https://github.com/crizmo/KWordle).
+
+2. **Add the language to the converter.** Append an entry to `LANGS` in [`tools/convert_words.js`](tools/convert_words.js):
+
+   ```js
+   { code: "nl", letters: "abcdefghijklmnopqrstuvwxyz" },
+   ```
+
+   > [!IMPORTANT]
+   > `LANGS` must keep **the same order** as `languageList` in the original `main.js` — `words.js` stores the lists by position, not by name.
+
+3. **Generate the word files:**
+
+   ```sh
+   node tools/convert_words.js path/to/KWordle/kwordle/js/words.js words
+   ```
+
+   This creates `words/nl_answers.txt` and `words/nl_accepted.txt`.
+
+4. **Register the language in the plugin.** Add it to `Words.LANGUAGES` in [`kwordle_words.lua`](kwordle_words.lua):
+
+   ```lua
+   { code = "nl", name = "Dutch" },
+   ```
+
+   The language button cycles through this list in order.
+
+5. **Credit the word list author** in the `CREDITS` text in [`kwordle_modal.lua`](kwordle_modal.lua) and in the [Languages](#languages) table above.
+
+6. **Test it:** run `lua tests/test_game.lua`, copy the plugin to your device and play a round in the new language.
+
+#### Languages with extra letters
+
+If the language uses letters outside A–Z (like Swedish **Å Ä Ö**), add them in three places — otherwise words containing them are filtered out or cannot be typed:
+
+| Where | What to add | Swedish example |
+| --- | --- | --- |
+| `tools/convert_words.js` → `letters` | the extra lowercase letters | `"abcdefghijklmnopqrstuvwxyzåäö"` |
+| `kwordle_words.lua` → `Words.LANGUAGES` | keys at the end of keyboard row 1 / row 2 | `row1_extra = { "å" }, row2_extra = { "ö", "ä" }` |
+| `kwordle_game.lua` → `UPPER_EXTRA` | lowercase → uppercase mapping for display | `["å"] = "Å", ["ä"] = "Ä", ["ö"] = "Ö"` |
+
 Contributions are welcome — feel free to open an issue or a pull request.
 
 ## Credits
