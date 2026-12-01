@@ -48,6 +48,7 @@ Settings, statistics and the current game are stored in `koreader/settings/kword
 
 ## Credits
 
+- KOReader plugin port by [Pepe-PL](https://github.com/Pepe-PL)
 - Game by [kurizu](https://kurizu.vercel.app/)
 - Illusion engine by [Penguins184](https://github.com/polish-penguin-dev/)
 - Additional development by [kbarni](https://github.com/kbarni)

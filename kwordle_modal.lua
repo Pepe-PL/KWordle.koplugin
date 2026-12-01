@@ -32,7 +32,8 @@ local CREDITS = table.concat({
     "  - Latin: LatinWord Net",
     "  - Polish: Pepe-PL (Hugo0/wordle, SJP.pl, hermitdave/FrequencyWords)",
     "",
-    "KOReader plugin port of KWordle (github.com/crizmo/KWordle)",
+    "KOReader plugin port of KWordle made by Pepe-PL",
+    "Original game source code: github.com/crizmo/kwordle",
 }, "\n")
 
 local KWordleModal = InputContainer:extend{
