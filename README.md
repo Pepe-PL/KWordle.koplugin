@@ -6,6 +6,7 @@
 
 **Wordle for KOReader** — a native plugin port of [KWordle](https://github.com/crizmo/KWordle) by crizmo (kurizu).
 
+[![CI](https://github.com/Pepe-PL/KWordle.koplugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Pepe-PL/KWordle.koplugin/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Pepe-PL/KWordle.koplugin?label=release)](https://github.com/Pepe-PL/KWordle.koplugin/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Pepe-PL/KWordle.koplugin/total)](https://github.com/Pepe-PL/KWordle.koplugin/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -138,14 +139,26 @@ Please [open an issue](https://github.com/Pepe-PL/KWordle.koplugin/issues) with 
 | `words/` | `<lang>_answers.txt` and `<lang>_accepted.txt`, one word per line |
 | `tools/convert_words.js` | regenerates `words/` from the original `words.js` |
 | `tests/test_game.lua` | game logic tests |
+| `tests/test_words.lua` | word list and language checks (5 typable letters, no duplicates, matches `tools/convert_words.js`) |
+| `.luacheckrc` | [luacheck](https://github.com/lunarmodules/luacheck) configuration |
+| `.github/workflows/ci.yml` | CI: tests on LuaJIT and Lua 5.1–5.4, luacheck |
 
 </details>
 
-**Run the tests** (needs Lua 5.1+):
+**Run the tests** (needs Lua 5.1+ or LuaJIT) from the plugin folder:
 
 ```sh
 lua tests/test_game.lua
+lua tests/test_words.lua
 ```
+
+**Lint** with [luacheck](https://github.com/lunarmodules/luacheck):
+
+```sh
+luacheck .
+```
+
+Both run automatically on every push and pull request ([CI workflow](.github/workflows/ci.yml)).
 
 **Regenerate the word lists** from the original KWordle `words.js` (needs Node.js):
 
@@ -187,7 +200,7 @@ Adding one to the plugin takes a few lines:
 
 5. **Credit the word list author** in the `CREDITS` text in [`kwordle_modal.lua`](kwordle_modal.lua) and in the [Languages](#languages) table above.
 
-6. **Test it:** run `lua tests/test_game.lua`, copy the plugin to your device and play a round in the new language.
+6. **Test it:** run `lua tests/test_game.lua` and `lua tests/test_words.lua` (it checks that the new word files and `convert_words.js` match `Words.LANGUAGES`), copy the plugin to your device and play a round in the new language.
 
 #### Languages with extra letters
 
